@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabMedic - Laboratorio de Análisis Clínicos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004d99;
+            --secondary: #00a8e8;
+            --accent: #4fc3f7;
+            --bg-light: #f5f9fc;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --white: #ffffff;
+            --border: #e0e7ed;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .top-bar {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 0.7rem 0;
+            font-size: 0.9rem;
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .top-bar-item i {
+            color: var(--accent);
+        }
+
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 30px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.95), rgba(0, 168, 232, 0.95)), 
+                        url('https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1600') center/cover;
+            color: var(--white);
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.9), rgba(0, 168, 232, 0.8));
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            animation: fadeInUp 0.8s;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Info Cards */
+        .info-cards {
+            background: var(--bg-light);
+            padding: 3rem 2rem;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .info-cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.7rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card ul li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-card ul li i {
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-text h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .about-feature i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .about-feature-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-feature-content p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 5rem 2rem;
+            margin: 5rem 0;
+            position: relative;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600') center/cover;
+            opacity: 0.1;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            color: var(--white);
+        }
+
+        .stat-item i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--bg-light);
+            padding: 5rem 2rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 3rem;
+            color: var(--bg-light);
+        }
+
+        .testimonial-card p {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .testimonial-info h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+            font-style: normal;
+        }
+
+        .stars {
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+
+        /* Works With */
+        .works-with {
+            padding: 4rem 2rem;
+            background: var(--white);
+        }
+
+        .works-with-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .works-with-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .works-with-item:hover {
+            background: var(--bg-light);
+            transform: translateY(-5px);
+        }
+
+        .works-with-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .works-with-item p {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Contact & Map */
+        .contact-section {
+            background: var(--bg-light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: start;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-item-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .contact-item-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item-content p {
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .contact-item-content a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item-content a:hover {
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .map-container {
+            margin-top: 4rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--white);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-light);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--border);
+        }
+
+        .faq-question h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-section a i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a i {
+            font-size: 1.2rem; /* Define un tamaño fijo y centrado para el ícono */
+            margin: 0; /* Asegura que no tenga márgenes */
+            padding: 0; /* Asegura que no tenga padding */
+            line-height: 1; /* Esto ayuda a eliminar el espacio extra vertical que a veces generan las fuentes */
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            /* Centra el texto de cada bloque del footer */
+            .footer-section {
+                text-align: center;
+            }  
+            
+            /* Centrar la lista de iconos de redes sociales */
+            .social-links {
+                justify-content: center;
+            }
+            
+            .footer-bottom {
+                font-size: 0.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .top-bar-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-bar-item">
+                <i class="fas fa-clock"></i>
+                <span>Lun - Vie: 7:00 - 19:00 | Sáb: 8:00 - 13:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <span>LabMedic</span>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Excelencia en Análisis Clínicos</h1>
+            <p>Tecnología de vanguardia y profesionales altamente especializados al servicio de tu salud y bienestar</p>
+            <div class="cta-buttons">
+                <a href="#contacto" class="btn btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Solicitar Turno Online
+                </a>
+                <a href="#servicios" class="btn btn-secondary">
+                    <i class="fas fa-flask"></i>
+                    Ver Servicios
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Cards -->
+    <div class="info-cards">
+        <div class="info-cards-container">
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Resultados Rápidos</h3>
+                <p>Entrega en 24-48hs. Consulta online disponible 24/7</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-home"></i>
+                <h3>A Domicilio</h3>
+                <p>Servicio de extracción en la comodidad de tu hogar</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Certificado</h3>
+                <p>Acreditación ISO 9001 y normas internacionales</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-user-md"></i>
+                <h3>Profesionales</h3>
+                <p>Equipo de bioquímicos con más de 25 años de experiencia</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="servicios">
+        <div class="section-header">
+            <h2>Nuestros Servicios</h2>
+            <p>Contamos con una amplia gama de estudios y análisis para el diagnóstico preciso de tu salud</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-vial"></i>
+                </div>
+                <h3>Análisis de Sangre</h3>
+                <p>Estudios completos con tecnología automatizada de última generación.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Hemograma completo</li>
+                    <li><i class="fas fa-check-circle"></i> Bioquímica clínica</li>
+                    <li><i class="fas fa-check-circle"></i> Perfil lipídico</li>
+                    <li><i class="fas fa-check-circle"></i> Glucemia y diabetes</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-bacterium"></i>
+                </div>
+                <h3>Microbiología</h3>
+                <p>Cultivos y estudios para detección de microorganismos patógenos.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Urocultivos</li>
+                    <li><i class="fas fa-check-circle"></i> Coprocultivos</li>
+                    <li><i class="fas fa-check-circle"></i> Antibiogramas</li>
+                    <li><i class="fas fa-check-circle"></i> Cultivos bacteriológicos</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h3>Estudios Hormonales</h3>
+                <p>Evaluación completa del sistema endocrino y hormonal.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Perfil tiroideo</li>
+                    <li><i class="fas fa-check-circle"></i> Hormonas reproductivas</li>
+                    <li><i class="fas fa-check-circle"></i> Cortisol y suprarrenales</li>
+                    <li><i class="fas fa-check-circle"></i> Vitamina D</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Marcadores Cardíacos</h3>
+                <p>Evaluación de riesgo cardiovascular y función cardíaca.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Troponinas</li>
+                    <li><i class="fas fa-check-circle"></i> CPK y CPK-MB</li>
+                    <li><i class="fas fa-check-circle"></i> Mioglobina</li>
+                    <li><i class="fas fa-check-circle"></i> BNP y NT-proBNP</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h3>Inmunología</h3>
+                <p>Estudios del sistema inmune y respuesta inmunológica.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Serología completa</li>
+                    <li><i class="fas fa-check-circle"></i> Alergias (IgE)</li>
+                    <li><i class="fas fa-check-circle"></i> Factor reumatoideo</li>
+                    <li><i class="fas fa-check-circle"></i> HIV, Hepatitis</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <h3>Análisis Prenatales</h3>
+                <p>Control integral del embarazo y salud materno-fetal.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Control prenatal</li>
+                    <li><i class="fas fa-check-circle"></i> Screening bioquímico</li>
+                    <li><i class="fas fa-check-circle"></i> Toxoplasmosis</li>
+                    <li><i class="fas fa-check-circle"></i> Grupo y factor RH</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <h3>Estudios Oncológicos</h3>
+                <p>Marcadores tumorales para detección y seguimiento.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> PSA (próstata)</li>
+                    <li><i class="fas fa-check-circle"></i> CA 125, CA 15-3</li>
+                    <li><i class="fas fa-check-circle"></i> CEA, AFP</li>
+                    <li><i class="fas fa-check-circle"></i> Beta HCG</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <h3>Toxicología</h3>
+                <p>Dosaje de fármacos y sustancias tóxicas.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Drogas de abuso</li>
+                    <li><i class="fas fa-check-circle"></i> Monitoreo de fármacos</li>
+                    <li><i class="fas fa-check-circle"></i> Metales pesados</li>
+                    <li><i class="fas fa-check-circle"></i> Alcoholemia</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-vials"></i>
+                </div>
+                <h3>Estudios Genéticos</h3>
+                <p>Análisis de ADN y pruebas de paternidad.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Paternidad por ADN</li>
+                    <li><i class="fas fa-check-circle"></i> Estudios genéticos</li>
+                    <li><i class="fas fa-check-circle"></i> Farmacogenética</li>
+                    <li><i class="fas fa-check-circle"></i> Predisposiciones</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="nosotros">
+        <div class="section-header">
+            <h2>Sobre Nosotros</h2>
+            <p>Más de 25 años comprometidos con la salud y el bienestar de nuestros pacientes</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=800" alt="Laboratorio">
+            </div>
+            <div class="about-text">
+                <h3>Comprometidos con la Excelencia</h3>
+                <p>En LabMedic nos especializamos en brindar servicios de análisis clínicos con los más altos estándares de calidad. Contamos con tecnología de vanguardia y un equipo de profesionales bioquímicos altamente capacitados.</p>
+                <p>Nuestro compromiso es ofrecer resultados confiables y precisos en el menor tiempo posible, contribuyendo al diagnóstico y tratamiento oportuno de nuestros pacientes.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <i class="fas fa-certificate"></i>
+                        <div class="about-feature-content">
+                            <h4>Certificación ISO 9001</h4>
+                            <p>Acreditados bajo normas internacionales de calidad</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-laptop-medical"></i>
+                        <div class="about-feature-content">
+                            <h4>Resultados Online</h4>
+                            <p>Acceso 24/7 a tus resultados de forma segura</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-hand-holding-medical"></i>
+                        <div class="about-feature-content">
+                            <h4>Atención Personalizada</h4>
+                            <p>Asesoramiento profesional en cada estudio</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <i class="fas fa-microscope"></i>
+                        <div class="about-feature-content">
+                            <h4>Tecnología Avanzada</h4>
+                            <p>Equipamiento automatizado de última generación</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <i class="fas fa-calendar-alt"></i>
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Años de Experiencia</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <div class="stat-number">50k+</div>
+                <div class="stat-label">Pacientes Atendidos</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-flask"></i>
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Estudios Disponibles</div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-star"></i>
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Satisfacción</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonios">
+        <div class="section-header">
+            <h2>Testimonios</h2>
+            <p>Lo que dicen nuestros pacientes sobre nosotros</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Excelente atención y resultados muy rápidos. El personal es muy profesional y amable. Los recomiendo 100%."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">MA</div>
+                    <div class="testimonial-info">
+                        <h4>María Alejandra G.</h4>
+                        <p>Paciente frecuente</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"El servicio a domicilio es increíble. Muy cómodo y puntual. Los resultados los pude ver online en menos de 24 horas."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JC</div>
+                    <div class="testimonial-info">
+                        <h4>Juan Carlos M.</h4>
+                        <p>Cliente desde 2020</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Tecnología de punta y profesionales muy capacitados. Me siento en buenas manos cada vez que necesito hacerme estudios."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">LP</div>
+                    <div class="testimonial-info">
+                        <h4>Laura Patricia S.</h4>
+                        <p>Paciente recomendada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works With -->
+    <section class="works-with">
+        <div class="section-header">
+            <h2>Trabajamos Con</h2>
+            <p>Aceptamos las principales obras sociales y prepagas</p>
+        </div>
+        <div class="works-with-grid">
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>OSDE</p>
+            </div>
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>Swiss Medical</p>
+            </div>
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>Galeno</p>
+            </div>
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>IOMA</p>
+            </div>
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>PAMI</p>
+            </div>
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>Sancor Salud</p>
+            </div>
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>Medifé</p>
+            </div>
+            <div class="works-with-item">
+                <i class="fas fa-hospital"></i>
+                <p>Particular</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+        <div class="section-header">
+            <h2>Preguntas Frecuentes</h2>
+            <p>Respuestas a las consultas más comunes de nuestros pacientes</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>¿Necesito turno previo para realizarme estudios?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Para algunos estudios específicos recomendamos sacar turno previo, especialmente para extracción a domicilio. Sin embargo, para análisis de rutina puedes acercarte en nuestro horario de atención sin turno previo.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>¿Cuánto tiempo demoran los resultados?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>La mayoría de los análisis de rutina están disponibles en 24-48 horas. Estudios más complejos pueden demorar de 3 a 7 días hábiles. Te informaremos el tiempo estimado al momento de la extracción.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>¿Cómo accedo a mis resultados online?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Una vez listos tus resultados, recibirás un email con un link de acceso seguro. Solo necesitas tu número de DNI y el código que te proporcionamos al momento de la extracción.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>¿Realizan extracción a domicilio?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, ofrecemos servicio de extracción a domicilio de lunes a sábados. Puedes coordinar tu turno llamando al (011) 1234-5678 o por WhatsApp. El servicio tiene un cargo adicional según la zona.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>¿Qué obras sociales aceptan?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Trabajamos con las principales obras sociales y prepagas: OSDE, Swiss Medical, Galeno, IOMA, PAMI, Sancor Salud, Medifé, entre otras. Consulta por tu cobertura específica.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>¿Debo ir en ayunas?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Depende del tipo de estudio. Para análisis de glucemia, perfil lipídico y algunos estudios específicos se requiere ayuno de 8-12 horas. Te indicaremos la preparación necesaria al momento de solicitar el turno.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contacto">
+        <div class="section-header">
+            <h2>Contacto</h2>
+            <p>Estamos aquí para atenderte. Comunícate con nosotros</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info-list">
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Ubicación</h4>
+                        <p>Av. Córdoba 1234, Piso 2<br>Ciudad Autónoma de Buenos Aires<br>C1055AAB, Argentina</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Teléfonos</h4>
+                        <p><a href="tel:+541112345678">(011) 1234-5678</a><br>
+                        <a href="tel:+541187654321">(011) 8765-4321</a><br>
+                        WhatsApp: <a href="https://wa.me/5491112345678">+54 9 11 1234-5678</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Email</h4>
+                        <p><a href="mailto:info@labmedic.com">info@labmedic.com</a><br>
+                        <a href="mailto:turnos@labmedic.com">turnos@labmedic.com</a><br>
+                        <a href="mailto:resultados@labmedic.com">resultados@labmedic.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-item-content">
+                        <h4>Horarios de Atención</h4>
+                        <p>Lunes a Viernes: 7:00 - 19:00<br>
+                        Sábados: 8:00 - 13:00<br>
+                        Domingos y Feriados: Cerrado</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Envíanos un Mensaje</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="su@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="(011) 1234-5678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="asunto">Asunto</label>
+                        <select id="asunto" name="asunto">
+                            <option value="">Seleccione un asunto</option>
+                            <option value="turno">Solicitar Turno</option>
+                            <option value="resultados">Consulta de Resultados</option>
+                            <option value="obras-sociales">Obras Sociales</option>
+                            <option value="domicilio">Servicio a Domicilio</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Escriba su consulta aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-paper-plane"></i>
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Google Maps -->
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168882582476!2d-58.38375908477054!3d-34.60373478045937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccacf7307811b%3A0x4c692c35e6d6e3e!2sAv.%20C%C3%B3rdoba%2C%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1234567890123!5m2!1ses!2sar" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-microscope"></i> LabMedic</h4>
+                <p>Laboratorio de análisis clínicos con más de 25 años de experiencia brindando servicios de calidad con tecnología de vanguardia.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Servicios Principales</h4>
+                <a href="#servicios"><i class="fas fa-chevron-right"></i> Análisis de Sangre</a>
+                <a href="#servicios"><i class="fas fa-chevron-right"></i> Microbiología</a>
+                <a href="#servicios"><i class="fas fa-chevron-right"></i> Estudios Hormonales</a>
+                <a href="#servicios"><i class="fas fa-chevron-right"></i> Inmunología</a>
+                <a href="#servicios"><i class="fas fa-chevron-right"></i> Análisis Prenatales</a>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <a href="#nosotros"><i class="fas fa-chevron-right"></i> Sobre Nosotros</a>
+                <a href="#contacto"><i class="fas fa-chevron-right"></i> Contacto</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Resultados Online</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Obras Sociales</a>
+                <a href="#faq"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Turnos Online</a>
+            </div>
+            <div class="footer-section">
+                <h4>Horarios</h4>
+                <p>Lunes a Viernes<br>7:00 - 19:00 hs</p>
+                <p>Sábados<br>8:00 - 13:00 hs</p>
+                <p>Domingos y Feriados<br>Cerrado</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LabMedic - Laboratorio de Análisis Clínicos. Todos los derechos reservados. <br>Web by @sageeDev</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // FAQ toggle
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const allQuestions = document.querySelectorAll('.faq-question');
+            const allAnswers = document.querySelectorAll('.faq-answer');
+            
+            // Close all other FAQs
+            allQuestions.forEach(q => {
+                if (q !== element) {
+                    q.classList.remove('active');
+                }
+            });
+            allAnswers.forEach(a => {
+                if (a !== answer) {
+                    a.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            element.classList.toggle('active');
+            answer.classList.toggle('active');
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por contactarnos! Hemos recibido tu mensaje y te responderemos a la brevedad.');
+            this.reset();
+        });
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = stat.textContent;
+                const isPercent = target.includes('%');
+                const isPlus = target.includes('+');
+                const numValue = parseInt(target.replace(/\D/g, ''));
+                let current = 0;
+                const increment = numValue / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= numValue) {
+                        current = numValue;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current) + (isPercent ? '%' : '') + (isPlus ? '+' : '');
+                }, 20);
+            });
+        }
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0,0,0,0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Scroll animations for elements
+        const scrollElements = document.querySelectorAll('.service-card, .info-card, .testimonial-card, .contact-item');
+        
+        const elementInView = (el, offset = 100) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset);
+        };
+
+        const displayScrollElement = (element) => {
+            element.style.opacity = '1';
+            element.style.transform = 'translateY(0)';
+        };
+
+        const hideScrollElement = (element) => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 100)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+
+        // Initialize scroll animation
+        scrollElements.forEach(el => {
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            hideScrollElement(el);
+        });
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        handleScrollAnimation(); // Check on load
+
+        // Add active state to nav links on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
